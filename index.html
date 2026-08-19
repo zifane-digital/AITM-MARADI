@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>
+    AITM × Ville de Maradi — Inscription
+  </title>
+
+  <!-- =========================================================
+       SUPABASE JS
+       ========================================================= -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- =========================================================
+       STYLE CSS
+       ========================================================= -->
+  <style>
+
+    :root {
+      --navy: #152238;
+      --navy2: #1a2b4a;
+      --cyan: #22d3ee;
+      --orange: #f7941d;
+      --green: #4caf50;
+      --red: #c7402c;
+      --white: #ffffff;
+      --gray: #f4f6f9;
+      --gray2: #e3e8ef;
+      --grayText: #5a6b82;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+      background: var(--gray);
+
+      color: var(--navy);
+
+      font-size: 17px;
+
+      line-height: 1.5;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+    }
+
+    /* HEADER */
+
+    .header {
+      background: white;
+
+      border-bottom: 3px solid #f2c200;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      padding: 10px 20px;
+
+      position: sticky;
+
+      top: 0;
+
+      z-index: 100;
+    }
+
+    .logo {
+      width: 80px;
+
+      height: 60px;
+
+      object-fit: contain;
+    }
+
+    .header-center {
+      flex: 1;
+
+      text-align: center;
+
+      padding: 0 15px;
+    }
+
+    .header-title {
+      font-weight: 800;
+
+      font-size: 15px;
+
+      text-transform: uppercase;
+    }
+
+    .header-subtitle {
+      font-size: 13px;
+
+      color: var(--grayText);
+    }
+
+    /* NAVIGATION */
+
+    nav {
+      background: var(--navy);
+
+      padding: 10px;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      position: sticky;
+
+      top: 83px;
+
+      z-index: 90;
+    }
+
+    .nav-title {
+      flex: 1;
+
+      color: var(--cyan);
+
+      text-align: center;
+
+      font-weight: bold;
+    }
+
+    .nav-button {
+      background: transparent;
+
+      border: 1px solid white;
+
+      color: white;
+
+      padding: 9px 15px;
+
+      border-radius: 8px;
+
+      cursor: pointer;
+    }
+
+    .nav-button:hover {
+      border-color: var(--cyan);
+
+      color: var(--cyan);
+    }
+
+    /* ECRANS */
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .container {
+      max-width: 1000px;
+
+      margin: auto;
+
+      padding: 35px 20px 60px;
+    }
+
+    /* CARTE */
+
+    .card {
+      background: white;
+
+      border: 1px solid var(--gray2);
+
+      border-radius: 14px;
+
+      padding: 28px;
+
+      margin-bottom: 20px;
+
+      box-shadow:
+        0 3px 10px rgba(0, 0, 0, .08);
+    }
+
+    .card h2,
+    .card h3 {
+      margin-top: 0;
+    }
+
+    /* BOUTONS */
+
+    .button {
+      border: none;
+
+      border-radius: 10px;
+
+      padding: 14px 24px;
+
+      font-size: 17px;
+
+      font-weight: bold;
+
+      cursor: pointer;
+    }
+
+    .button-primary {
+      background: var(--orange);
+
+      color: #241300;
+    }
+
+    .button-success {
+      background: var(--green);
+
+      color: white;
+    }
+
+    .button-secondary {
+      background: white;
+
+      border: 2px solid var(--navy);
+
+      color: var(--navy);
+    }
+
+    .button:disabled {
+      opacity: 0.6;
+
+      cursor: not-allowed;
+    }
+
+    .buttons {
+      display: flex;
+
+      gap: 12px;
+
+      flex-wrap: wrap;
+
+      margin-top: 25px;
+    }
+
+    /* FORMULAIRE */
+
+    .form-grid {
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 20px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+
+      font-weight: bold;
+
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select {
+      width: 100%;
+
+      padding: 13px;
+
+      border: 2px solid var(--gray2);
+
+      border-radius: 9px;
+
+      font-size: 17px;
+
+      background: white;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+
+      border-color: var(--cyan);
+    }
+
+    /* OPTIONS */
+
+    .options {
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 10px;
+    }
+
+    .option {
+      background: white;
+
+      border: 2px solid var(--gray2);
+
+      border-radius: 10px;
+
+      padding: 12px 15px;
+
+      cursor: pointer;
+    }
+
+    .option:hover {
+      border-color: var(--cyan);
+    }
+
+    .option input {
+      margin-right: 8px;
+    }
+
+    /* PROGRESSION */
+
+    .progress {
+      display: flex;
+
+      gap: 8px;
+
+      margin-bottom: 25px;
+    }
+
+    .progress div {
+      flex: 1;
+
+      background: var(--gray2);
+
+      padding: 10px;
+
+      text-align: center;
+
+      border-radius: 8px;
+
+      font-weight: bold;
+    }
+
+    .progress .active {
+      background: var(--navy);
+
+      color: var(--cyan);
+    }
+
+    .progress .done {
+      background: var(--green);
+
+      color: white;
+    }
+
+    /* MESSAGE */
+
+    .message {
+      display: none;
+
+      padding: 15px;
+
+      border-radius: 8px;
+
+      margin-bottom: 20px;
+    }
+
+    .message.error {
+      display: block;
+
+      background: #ffe8e5;
+
+      color: var(--red);
+    }
+
+    .message.success {
+      display: block;
+
+      background: #e8f8e9;
+
+      color: #247529;
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 700px) {
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header {
+        padding: 7px;
+      }
+
+      .logo {
+        width: 55px;
+
+        height: 45px;
+      }
+
+      .header-title {
+        font-size: 11px;
+      }
+
+      .header-subtitle {
+        font-size: 9px;
+      }
+
+      nav {
+        top: 60px;
+      }
+
+      .nav-title {
+        font-size: 13px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+
+<header class="header">
+
+  <img
+    src="./aitm.jpeg"
+    class="logo"
+    alt="Logo AITM"
+  >
+
+  <div class="header-center">
+
+    <div class="header-title">
+      AITM × Ville de Maradi
+    </div>
+
+    <div class="header-subtitle">
+      En partenariat avec la Plateforme de la Ville de Maradi
+    </div>
+
+  </div>
+
+  <img
+    src="./mairie.jpeg"
+    class="logo"
+    alt="Logo Ville de Maradi"
+  >
+
+</header>
+
+<!-- =========================================================
+     NAVIGATION PUBLIQUE
+     ========================================================= -->
+
+<nav>
+
+  <button
+    class="nav-button"
+    id="btnAccueil"
+  >
+    Accueil
+  </button>
+
+  <div
+    class="nav-title"
+    id="navTitle"
+  >
+    Inscription
+  </div>
+
+</nav>
+
+<main>
+
+<!-- =========================================================
+     ACCUEIL
+     ========================================================= -->
+
+<section
+  id="screenAccueil"
+  class="screen active"
+>
+
+  <div class="container">
+
+    <div class="card">
+
+      <h1>
+        Bienvenue
+      </h1>
+
+      <p>
+        Découvre les métiers du numérique
+        et les possibilités offertes par
+        l'intelligence artificielle.
+      </p>
+
+      <div class="buttons">
+
+        <button
+          class="button button-primary"
+          id="btnCommencer"
+        >
+          Commencer l'inscription
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================================================
+     FORMULAIRE
+     ========================================================= -->
+
+<section
+  id="screenFormulaire"
+  class="screen"
+>
+
+  <div class="container">
+
+    <div class="progress">
+
+      <div
+        id="progress1"
+        class="active"
+      >
+        1. Identité
+      </div>
+
+      <div id="progress2">
+        2. Profil
+      </div>
+
+      <div id="progress3">
+        3. Parcours
+      </div>
+
+    </div>
+
+    <div
+      id="message"
+      class="message"
+    ></div>
+
+    <!-- =====================================================
+         ETAPE 1
+         ===================================================== -->
+
+    <div
+      id="step1"
+      class="card"
+    >
+
+      <h2>
+        Identité et contact
+      </h2>
+
+      <div class="form-grid">
+
+        <div class="field">
+
+          <label>
+            Nom *
+          </label>
+
+          <input
+            type="text"
+            id="nom"
+            placeholder="Votre nom"
+          >
+
+        </div>
+
+        <div class="field">
+
+          <label>
+            Prénom *
+          </label>
+
+          <input
+            type="text"
+            id="prenom"
+            placeholder="Votre prénom"
+          >
+
+        </div>
+
+        <div class="field full">
+
+          <label>
+            Téléphone / WhatsApp *
+          </label>
+
+          <input
+            type="tel"
+            id="telephone"
+            placeholder="+227 90 00 00 00"
+          >
+
+        </div>
+
+        <div class="field full">
+
+          <label>
+            Quartier *
+          </label>
+
+          <select id="quartier">
+
+            <option value="">
+              Sélectionner votre quartier
+            </option>
+
+            <option>Zaria</option>
+            <option>Sabon Carré</option>
+            <option>Bagalam</option>
+            <option>Limantchi</option>
+            <option>Maradaoua</option>
+            <option>Dan Goulbi</option>
+            <option>Mokoyo</option>
+            <option>Soura Boutoum</option>
+            <option>Ali Dan Sofo</option>
+            <option>Yan Daka</option>
+            <option>Sabon Gari</option>
+            <option>Bourja</option>
+            <option>Angoual Mata</option>
+            <option>Dan Baouchi</option>
+            <option>Nouveau Marché</option>
+            <option>Hors Maradi</option>
+            <option>Autre</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <div class="buttons">
+
+        <button
+          class="button button-primary"
+          id="next1"
+        >
+          Continuer →
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- =====================================================
+         ETAPE 2
+         ===================================================== -->
+
+    <div
+      id="step2"
+      class="card"
+      style="display:none;"
+    >
+
+      <h2>
+        Profil
+      </h2>
+
+      <div class="field">
+
+        <label>
+          Niveau d'étude *
+        </label>
+
+        <div class="options">
+
+          <label class="option">
+            <input
+              type="radio"
+              name="niveau"
+              value="Sans"
+            >
+            Sans
+          </label>
+
+          <label class="option">
+            <input
+              type="radio"
+              name="niveau"
+              value="Primaire"
+            >
+            Primaire
+          </label>
+
+          <label class="option">
+            <input
+              type="radio"
+              name="niveau"
+              value="Collège"
+            >
+            Collège
+          </label>
+
+          <label class="option">
+            <input
+              type="radio"
+              name="niveau"
+              value="Lycée / Bac"
+            >
+            Lycée / Bac
+          </label>
+
+          <label class="option">
+            <input
+              type="radio"
+              name="niveau"
+              value="Supérieur"
+            >
+            Supérieur
+          </label>
+
+        </div>
+
+      </div>
+
+      <div class="field">
+
+        <label>
+          Expérience numérique *
+        </label>
+
+        <div class="options">
+
+          <label class="option">
+            <input
+              type="radio"
+              name="experience"
+              value="Aucune"
+            >
+            Aucune
+          </label>
+
+          <label class="option">
+            <input
+              type="radio"
+              name="experience"
+              value="Débutant"
+            >
+            Débutant
+          </label>
+
+          <label class="option">
+            <input
+              type="radio"
+              name="experience"
+              value="Intermédiaire"
+            >
+            Intermédiaire
+          </label>
+
+          <label class="option">
+            <input
+              type="radio"
+              name="experience"
+              value="Avancé"
+            >
+            Avancé
+          </label>
+
+        </div>
+
+      </div>
+
+      <div class="field">
+
+        <label>
+          Équipement disponible *
+        </label>
+
+        <div class="options">
+
+          <label class="option">
+            <input
+              type="checkbox"
+              name="equipement"
+              value="Smartphone"
+            >
+            Smartphone
+          </label>
+
+          <label class="option">
+            <input
+              type="checkbox"
+              name="equipement"
+              value="Ordinateur"
+            >
+            Ordinateur
+          </label>
+
+          <label class="option">
+            <input
+              type="checkbox"
+              name="equipement"
+              value="Internet"
+            >
+            Internet
+          </label>
+
+          <label class="option">
+            <input
+              type="checkbox"
+              name="equipement"
+              value="Aucun"
+            >
+            Aucun
+          </label>
+
+        </div>
+
+      </div>
+
+      <div class="field">
+
+        <label>
+          Accès à Internet *
+        </label>
+
+        <div class="options">
+
+          <label class="option">
+            <input
+              type="radio"
+              name="internet"
+              value="Fiable"
+            >
+            Fiable
+          </label>
+
+          <label class="option">
+            <input
+              type="radio"
+              name="internet"
+              value="Irrégulière"
+            >
+            Irrégulière
+          </label>
+
+          <label class="option">
+            <input
+              type="radio"
+              name="internet"
+              value="Très limitée"
+            >
+            Très limitée
+          </label>
+
+        </div>
+
+      </div>
+
+      <div class="field">
+
+        <label>
+          Secteur d'activité
+        </label>
+
+        <select id="secteur">
+
+          <option value="">
+            Sélectionner
+          </option>
+
+          <option>Agriculture / Élevage</option>
+          <option>Commerce</option>
+          <option>Santé</option>
+          <option>Éducation</option>
+          <option>Transport</option>
+          <option>Administration / ONG</option>
+          <option>Finance / Microfinance</option>
+          <option>Entrepreneuriat</option>
+          <option>Aucun</option>
+          <option>Autre</option>
+
+        </select>
+
+      </div>
+
+      <div class="buttons">
+
+        <button
+          class="button button-secondary"
+          id="back2"
+        >
+          ← Retour
+        </button>
+
+        <button
+          class="button button-primary"
+          id="next2"
+        >
+          Continuer →
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- =====================================================
+         ETAPE 3
+         ===================================================== -->
+
+    <div
+      id="step3"
+      class="card"
+      style="display:none;"
+    >
+
+      <h2>
+        Parcours et orientation
+      </h2>
+
+      <div class="field">
+
+        <label>
+          Parcours choisi(s) *
+        </label>
+
+        <div class="options">
+
+          <label class="option">
+
+            <input
+              type="checkbox"
+              id="parcoursP1"
+              value="P1"
+            >
+
+            Parcours 1 —
+            Métiers du numérique
+
+          </label>
+
+          <label class="option">
+
+            <input
+              type="checkbox"
+              id="parcoursP2"
+              value="P2"
+            >
+
+            Parcours 2 —
+            Intelligence artificielle appliquée
+
+          </label>
+
+        </div>
+
+      </div>
+
+      <div
+        id="blocP1"
+        style="display:none;"
+      >
+
+        <div class="field">
+
+          <label>
+            Filière(s) du parcours 1
+          </label>
+
+          <div class="options">
+
+            <label class="option">
+              <input
+                type="checkbox"
+                name="p1"
+                value="cm"
+              >
+              Community Management
+            </label>
+
+            <label class="option">
+              <input
+                type="checkbox"
+                name="p1"
+                value="info"
+              >
+              Infographie / Design graphique
+            </label>
+
+            <label class="option">
+              <input
+                type="checkbox"
+                name="p1"
+                value="contenu"
+              >
+              Création de contenu
+            </label>
+
+            <label class="option">
+              <input
+                type="checkbox"
+                name="p1"
+                value="maintenance"
+              >
+              Maintenance informatique
+            </label>
+
+            <label class="option">
+              <input
+                type="checkbox"
+                name="p1"
+                value="connectivite"
+              >
+              Connectivité Wifi / Starlink
+            </label>
+
+            <label class="option">
+              <input
+                type="checkbox"
+                name="p1"
+                value="ecommerce"
+              >
+              E-commerce
+            </label>
+
+            <label class="option">
+              <input
+                type="checkbox"
+                name="p1"
+                value="marketing"
+              >
+              Marketing digital
+            </label>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div
+        id="blocP2"
+        style="display:none;"
+      >
+
+        <div class="field">
+
+          <label>
+            Parcours IA choisi *
+          </label>
+
+          <select id="parcoursIA">
+
+            <option value="">
+              Sélectionner une direction IA
+            </option>
+
+            <option value="socle">
+              Socle — Expert en Agents IA
+            </option>
+
+            <option value="prompts">
+              Ingénieur de prompts
+            </option>
+
+            <option value="automatisation">
+              Automatisation IA + No-code
+            </option>
+
+            <option value="consultant">
+              Consultant / Intégrateur IA sectoriel
+            </option>
+
+            <option value="formateur">
+              Formateur IA / Vulgarisateur
+            </option>
+
+            <option value="contenuIA">
+              Créateur de contenu assisté par IA
+            </option>
+
+          </select>
+
+        </div>
+
+        <div class="field">
+
+          <label>
+            Intention IA *
+          </label>
+
+          <div class="options">
+
+            <label class="option">
+
+              <input
+                type="radio"
+                name="intentionIA"
+                value="Métier"
+              >
+
+              Métier — vendre mes services IA
+
+            </label>
+
+            <label class="option">
+
+              <input
+                type="radio"
+                name="intentionIA"
+                value="Auto-usage"
+              >
+
+              Auto-usage —
+              pour ma propre activité
+
+            </label>
+
+            <label class="option">
+
+              <input
+                type="radio"
+                name="intentionIA"
+                value="Découverte"
+              >
+
+              Découverte
+
+            </label>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="field">
+
+        <label>
+
+          <input
+            type="checkbox"
+            id="consentement"
+          >
+
+          J'accepte que mes informations soient
+          collectées par l'AITM et la Plateforme
+          de la Ville de Maradi.
+
+        </label>
+
+      </div>
+
+      <div class="buttons">
+
+        <button
+          class="button button-secondary"
+          id="back3"
+        >
+          ← Retour
+        </button>
+
+        <button
+          class="button button-success"
+          id="btnEnregistrer"
+        >
+          Enregistrer l'inscription
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================================================
+     CONFIRMATION
+     ========================================================= -->
+
+<section
+  id="screenConfirmation"
+  class="screen"
+>
+
+  <div class="container">
+
+    <div class="card">
+
+      <h2>
+        ✅ Inscription enregistrée
+      </h2>
+
+      <p id="confirmationText"></p>
+
+      <div class="buttons">
+
+        <button
+          class="button button-primary"
+          id="nouveauCandidat"
+        >
+          Nouveau candidat
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- =========================================================
+     JAVASCRIPT
+     ========================================================= -->
+
+<script>
+
+  /* ==========================================================
+     CONFIGURATION SUPABASE
+     ========================================================== */
+
+  const SUPABASE_URL =
+    "https://drddndoiedgoagqmtqdb.supabase.co";
+
+  const SUPABASE_PUBLISHABLE_KEY =
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRyZGRuZG9pZWRnb2FncW10cWRiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxMzM4MzgsImV4cCI6MjEwMjcwOTgzOH0.GXMtWW4ci2UNv4DnAAMAZSz7AFh08to355RwFHJGTcY";
+
+  const supabaseClient =
+    window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+  /* ==========================================================
+     CHANGEMENT D'ECRAN
+     ========================================================== */
+
+  function showScreen(id) {
+
+    document
+      .querySelectorAll(".screen")
+      .forEach(screen => {
+        screen.classList.remove("active");
+      });
+
+    const screen =
+      document.getElementById(id);
+
+    if (screen) {
+      screen.classList.add("active");
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: "instant"
+    });
+  }
+
+  /* ==========================================================
+     MESSAGE
+     ========================================================== */
+
+  function showMessage(
+    text,
+    type = "error"
+  ) {
+
+    const message =
+      document.getElementById("message");
+
+    message.textContent = text;
+
+    message.className =
+      "message " + type;
+  }
+
+  function hideMessage() {
+
+    const message =
+      document.getElementById("message");
+
+    message.className =
+      "message";
+
+    message.textContent = "";
+  }
+
+  /* ==========================================================
+     ACCUEIL
+     ========================================================== */
+
+  document
+    .getElementById("btnCommencer")
+    .onclick = () => {
+
+      hideMessage();
+
+      showScreen(
+        "screenFormulaire"
+      );
+
+    };
+
+  document
+    .getElementById("btnAccueil")
+    .onclick = () => {
+
+      showScreen(
+        "screenAccueil"
+      );
+
+    };
+
+  /* ==========================================================
+     ETAPE 1
+     ========================================================== */
+
+  document
+    .getElementById("next1")
+    .onclick = () => {
+
+      const nom =
+        document
+          .getElementById("nom")
+          .value
+          .trim();
+
+      const prenom =
+        document
+          .getElementById("prenom")
+          .value
+          .trim();
+
+      const telephone =
+        document
+          .getElementById("telephone")
+          .value
+          .trim();
+
+      const quartier =
+        document
+          .getElementById("quartier")
+          .value;
+
+      if (
+        !nom ||
+        !prenom ||
+        !telephone ||
+        !quartier
+      ) {
+
+        showMessage(
+          "Veuillez remplir tous les champs obligatoires."
+        );
+
+        return;
+      }
+
+      hideMessage();
+
+      document
+        .getElementById("step1")
+        .style.display = "none";
+
+      document
+        .getElementById("step2")
+        .style.display = "block";
+
+      document
+        .getElementById("progress1")
+        .className = "done";
+
+      document
+        .getElementById("progress2")
+        .className = "active";
+    };
+
+  /* ==========================================================
+     ETAPE 2
+     ========================================================== */
+
+  document
+    .getElementById("next2")
+    .onclick = () => {
+
+      const niveau =
+        document.querySelector(
+          'input[name="niveau"]:checked'
+        );
+
+      const experience =
+        document.querySelector(
+          'input[name="experience"]:checked'
+        );
+
+      const equipement =
+        document.querySelectorAll(
+          'input[name="equipement"]:checked'
+        );
+
+      const internet =
+        document.querySelector(
+          'input[name="internet"]:checked'
+        );
+
+      if (
+        !niveau ||
+        !experience ||
+        equipement.length === 0 ||
+        !internet
+      ) {
+
+        showMessage(
+          "Veuillez compléter votre profil."
+        );
+
+        return;
+      }
+
+      hideMessage();
+
+      document
+        .getElementById("step2")
+        .style.display = "none";
+
+      document
+        .getElementById("step3")
+        .style.display = "block";
+
+      document
+        .getElementById("progress2")
+        .className = "done";
+
+      document
+        .getElementById("progress3")
+        .className = "active";
+    };
+
+  /* ==========================================================
+     RETOUR ETAPE 2
+     ========================================================== */
+
+  document
+    .getElementById("back2")
+    .onclick = () => {
+
+      document
+        .getElementById("step2")
+        .style.display = "none";
+
+      document
+        .getElementById("step1")
+        .style.display = "block";
+
+      document
+        .getElementById("progress1")
+        .className = "active";
+
+      document
+        .getElementById("progress2")
+        .className = "";
+    };
+
+  /* ==========================================================
+     PARCOURS
+     ========================================================== */
+
+  document
+    .getElementById("parcoursP1")
+    .addEventListener(
+      "change",
+      updateParcours
+    );
+
+  document
+    .getElementById("parcoursP2")
+    .addEventListener(
+      "change",
+      updateParcours
+    );
+
+  function updateParcours() {
+
+    const p1 =
+      document
+        .getElementById("parcoursP1")
+        .checked;
+
+    const p2 =
+      document
+        .getElementById("parcoursP2")
+        .checked;
+
+    document
+      .getElementById("blocP1")
+      .style.display =
+      p1 ? "block" : "none";
+
+    document
+      .getElementById("blocP2")
+      .style.display =
+      p2 ? "block" : "none";
+
+    if (!p2) {
+
+      document
+        .getElementById("parcoursIA")
+        .value = "";
+
+      document
+        .querySelectorAll(
+          'input[name="intentionIA"]'
+        )
+        .forEach(input => {
+
+          input.checked = false;
+
+        });
+
+    }
+  }
+
+  /* ==========================================================
+     RETOUR ETAPE 3
+     ========================================================== */
+
+  document
+    .getElementById("back3")
+    .onclick = () => {
+
+      document
+        .getElementById("step3")
+        .style.display = "none";
+
+      document
+        .getElementById("step2")
+        .style.display = "block";
+
+      document
+        .getElementById("progress2")
+        .className = "active";
+
+      document
+        .getElementById("progress3")
+        .className = "";
+    };
+
+  /* ==========================================================
+     ENREGISTREMENT
+     ========================================================== */
+
+  document
+    .getElementById("btnEnregistrer")
+    .onclick =
+    enregistrerInscription;
+
+  async function enregistrerInscription() {
+
+    const bouton =
+      document.getElementById(
+        "btnEnregistrer"
+      );
+
+    try {
+
+      bouton.disabled = true;
+
+      bouton.textContent =
+        "Enregistrement...";
+
+      hideMessage();
+
+      const consentement =
+        document
+          .getElementById("consentement")
+          .checked;
+
+      if (!consentement) {
+
+        showMessage(
+          "Vous devez accepter le consentement."
+        );
+
+        return;
+      }
+
+      /* PARCOURS */
+
+      const parcours = [];
+
+      const p1 =
+        document
+          .getElementById("parcoursP1")
+          .checked;
+
+      const p2 =
+        document
+          .getElementById("parcoursP2")
+          .checked;
+
+      if (p1) {
+        parcours.push("P1");
+      }
+
+      if (p2) {
+        parcours.push("P2");
+      }
+
+      if (parcours.length === 0) {
+
+        showMessage(
+          "Veuillez choisir au moins un parcours."
+        );
+
+        return;
+      }
+
+      /* FILIERES P1 */
+
+      const p1Choix =
+        Array
+          .from(
+            document.querySelectorAll(
+              'input[name="p1"]:checked'
+            )
+          )
+          .map(
+            input => input.value
+          );
+
+      if (
+        p1 &&
+        p1Choix.length === 0
+      ) {
+
+        showMessage(
+          "Veuillez choisir au moins une filière du Parcours 1."
+        );
+
+        return;
+      }
+
+      /* PARCOURS IA */
+
+      let parcoursIA = null;
+
+      let intentionIA = null;
+
+      if (p2) {
+
+        parcoursIA =
+          document
+            .getElementById("parcoursIA")
+            .value;
+
+        if (!parcoursIA) {
+
+          showMessage(
+            "Veuillez choisir une direction du parcours IA."
+          );
+
+          return;
+        }
+
+        const intention =
+          document.querySelector(
+            'input[name="intentionIA"]:checked'
+          );
+
+        if (!intention) {
+
+          showMessage(
+            "Veuillez choisir votre intention IA."
+          );
+
+          return;
+        }
+
+        intentionIA =
+          intention.value;
+      }
+
+      /* EQUIPEMENT */
+
+      const equipement =
+        Array
+          .from(
+            document.querySelectorAll(
+              'input[name="equipement"]:checked'
+            )
+          )
+          .map(
+            input => input.value
+          );
+
+      /* PROFIL */
+
+      const niveau =
+        document.querySelector(
+          'input[name="niveau"]:checked'
+        );
+
+      const experience =
+        document.querySelector(
+          'input[name="experience"]:checked'
+        );
+
+      const internet =
+        document.querySelector(
+          'input[name="internet"]:checked'
+        );
+
+      if (
+        !niveau ||
+        !experience ||
+        !internet
+      ) {
+
+        showMessage(
+          "Certaines informations du profil sont manquantes."
+        );
+
+        return;
+      }
+
+      /* DONNEES */
+
+      const membre = {
+
+        nom:
+          document
+            .getElementById("nom")
+            .value
+            .trim(),
+
+        prenom:
+          document
+            .getElementById("prenom")
+            .value
+            .trim(),
+
+        telephone:
+          document
+            .getElementById("telephone")
+            .value
+            .trim(),
+
+        quartier:
+          document
+            .getElementById("quartier")
+            .value,
+
+        niveau:
+          niveau.value,
+
+        experience:
+          experience.value,
+
+        equipement:
+          equipement,
+
+        internet:
+          internet.value,
+
+        secteur:
+          document
+            .getElementById("secteur")
+            .value,
+
+        parcours:
+          parcours,
+
+        p1_choix:
+          p1Choix,
+
+        parcours_ia:
+          parcoursIA,
+
+        intention_ia:
+          intentionIA
+      };
+
+      console.log(
+        "DONNEES ENVOYEES À SUPABASE",
+        membre
+      );
+
+      /* INSERTION */
+
+      const {
+        data,
+        error
+      } =
+        await supabaseClient
+          .from("membres")
+          .insert([
+            membre
+          ])
+          .select();
+
+      if (error) {
+
+        console.error(
+          "ERREUR SUPABASE",
+          error
+        );
+
+        showMessage(
+          "Erreur Supabase : " +
+          error.message
+        );
+
+        return;
+      }
+
+      console.log(
+        "Inscription enregistrée :",
+        data
+      );
+
+      document
+        .getElementById(
+          "confirmationText"
+        )
+        .textContent =
+        "Merci " +
+        membre.prenom +
+        " " +
+        membre.nom +
+        ". Votre inscription a bien été enregistrée.";
+
+      showScreen(
+        "screenConfirmation"
+      );
+
+    } catch (error) {
+
+      console.error(
+        "Erreur inscription :",
+        error
+      );
+
+      showMessage(
+        "Une erreur est survenue pendant l'inscription. Consultez la console."
+      );
+
+    } finally {
+
+      bouton.disabled = false;
+
+      bouton.textContent =
+        "Enregistrer l'inscription";
+    }
+  }
+
+  /* ==========================================================
+     NOUVEAU CANDIDAT
+     ========================================================== */
+
+  document
+    .getElementById("nouveauCandidat")
+    .onclick = () => {
+
+      location.reload();
+
+    };
+
+  console.log(
+    "Application AITM chargée."
+  );
+
+</script>
+
+</body>
+</html>

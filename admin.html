@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="robots"
+    content="noindex, nofollow"
+  >
+
+  <title>
+    AITM — Administration
+  </title>
+
+  <!-- =========================================================
+       SUPABASE JS
+       ========================================================= -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- =========================================================
+       STYLE
+       ========================================================= -->
+
+  <style>
+
+    :root {
+      --navy: #152238;
+      --navy2: #1a2b4a;
+      --cyan: #22d3ee;
+      --orange: #f7941d;
+      --green: #4caf50;
+      --red: #c7402c;
+      --white: #ffffff;
+      --gray: #f4f6f9;
+      --gray2: #e3e8ef;
+      --grayText: #5a6b82;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+      background: var(--gray);
+
+      color: var(--navy);
+
+      font-size: 17px;
+
+      line-height: 1.5;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    /* =========================================================
+       HEADER
+       ========================================================= */
+
+    .header {
+      background: white;
+
+      border-bottom: 3px solid #f2c200;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      padding: 10px 20px;
+
+      position: sticky;
+
+      top: 0;
+
+      z-index: 100;
+    }
+
+    .logo {
+      width: 80px;
+
+      height: 60px;
+
+      object-fit: contain;
+    }
+
+    .header-center {
+      flex: 1;
+
+      text-align: center;
+
+      padding: 0 15px;
+    }
+
+    .header-title {
+      font-weight: 800;
+
+      font-size: 15px;
+
+      text-transform: uppercase;
+    }
+
+    .header-subtitle {
+      font-size: 13px;
+
+      color: var(--grayText);
+    }
+
+    /* =========================================================
+       NAVIGATION ADMIN
+       ========================================================= */
+
+    nav {
+      background: var(--navy);
+
+      padding: 10px;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      position: sticky;
+
+      top: 83px;
+
+      z-index: 90;
+    }
+
+    .nav-title {
+      flex: 1;
+
+      color: var(--cyan);
+
+      text-align: center;
+
+      font-weight: bold;
+    }
+
+    .nav-button {
+      background: transparent;
+
+      border: 1px solid white;
+
+      color: white;
+
+      padding: 9px 15px;
+
+      border-radius: 8px;
+
+      cursor: pointer;
+    }
+
+    .nav-button:hover {
+      border-color: var(--cyan);
+
+      color: var(--cyan);
+    }
+
+    /* =========================================================
+       CONTAINER
+       ========================================================= */
+
+    .container {
+      max-width: 1200px;
+
+      margin: auto;
+
+      padding: 35px 20px 60px;
+    }
+
+    /* =========================================================
+       CARD
+       ========================================================= */
+
+    .card {
+      background: white;
+
+      border: 1px solid var(--gray2);
+
+      border-radius: 14px;
+
+      padding: 28px;
+
+      margin-bottom: 20px;
+
+      box-shadow:
+        0 3px 10px rgba(0, 0, 0, .08);
+    }
+
+    .card h2,
+    .card h3 {
+      margin-top: 0;
+    }
+
+    /* =========================================================
+       FORM
+       ========================================================= */
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+
+      font-weight: bold;
+
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+
+      width: 100%;
+
+      padding: 13px;
+
+      border: 2px solid var(--gray2);
+
+      border-radius: 9px;
+
+      font-size: 17px;
+
+      background: white;
+    }
+
+    input:focus {
+
+      outline: none;
+
+      border-color: var(--cyan);
+    }
+
+    /* =========================================================
+       BUTTON
+       ========================================================= */
+
+    .button {
+
+      border: none;
+
+      border-radius: 10px;
+
+      padding: 14px 24px;
+
+      font-size: 17px;
+
+      font-weight: bold;
+
+      cursor: pointer;
+    }
+
+    .button-primary {
+
+      background: var(--orange);
+
+      color: #241300;
+    }
+
+    .button-secondary {
+
+      background: white;
+
+      border: 2px solid var(--navy);
+
+      color: var(--navy);
+    }
+
+    .button-danger {
+
+      background: var(--red);
+
+      color: white;
+    }
+
+    .button:disabled {
+
+      opacity: 0.6;
+
+      cursor: not-allowed;
+    }
+
+    .buttons {
+
+      display: flex;
+
+      gap: 12px;
+
+      flex-wrap: wrap;
+
+      margin-top: 25px;
+    }
+
+    /* =========================================================
+       MESSAGE
+       ========================================================= */
+
+    .message {
+
+      display: none;
+
+      padding: 15px;
+
+      border-radius: 8px;
+
+      margin-bottom: 20px;
+    }
+
+    .message.error {
+
+      display: block;
+
+      background: #ffe8e5;
+
+      color: var(--red);
+    }
+
+    .message.success {
+
+      display: block;
+
+      background: #e8f8e9;
+
+      color: #247529;
+    }
+
+    /* =========================================================
+       ADMIN TABLE
+       ========================================================= */
+
+    .admin-table {
+
+      width: 100%;
+
+      border-collapse: collapse;
+
+      background: white;
+    }
+
+    .admin-table th,
+    .admin-table td {
+
+      padding: 10px;
+
+      border-bottom: 1px solid var(--gray2);
+
+      text-align: left;
+
+      vertical-align: top;
+    }
+
+    .admin-table th {
+
+      background: var(--navy);
+
+      color: var(--cyan);
+    }
+
+    .table-container {
+
+      overflow-x: auto;
+    }
+
+    /* =========================================================
+       DASHBOARD STATS
+       ========================================================= */
+
+    .stats {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 20px;
+
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+
+      background: white;
+
+      border: 1px solid var(--gray2);
+
+      border-radius: 14px;
+
+      padding: 25px;
+
+      box-shadow:
+        0 3px 10px rgba(0, 0, 0, .08);
+
+      text-align: center;
+    }
+
+    .stat-number {
+
+      font-size: 35px;
+
+      font-weight: 800;
+
+      color: var(--navy);
+    }
+
+    .stat-title {
+
+      color: var(--grayText);
+
+      font-weight: bold;
+    }
+
+    /* =========================================================
+       MOBILE
+       ========================================================= */
+
+    @media(max-width: 700px) {
+
+      .header {
+        padding: 7px;
+      }
+
+      .logo {
+        width: 55px;
+
+        height: 45px;
+      }
+
+      .header-title {
+        font-size: 11px;
+      }
+
+      .header-subtitle {
+        font-size: 9px;
+      }
+
+      nav {
+        top: 60px;
+      }
+
+      .nav-title {
+        font-size: 13px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+
+<header class="header">
+
+  <img
+    src="./aitm.jpeg"
+    class="logo"
+    alt="Logo AITM"
+  >
+
+  <div class="header-center">
+
+    <div class="header-title">
+      AITM × Ville de Maradi
+    </div>
+
+    <div class="header-subtitle">
+      Espace d'administration
+    </div>
+
+  </div>
+
+  <img
+    src="./mairie.jpeg"
+    class="logo"
+    alt="Logo Ville de Maradi"
+  >
+
+</header>
+
+<!-- =========================================================
+     NAVIGATION ADMIN
+     ========================================================= -->
+
+<nav>
+
+  <button
+    class="nav-button"
+    id="btnAccueil"
+  >
+    Accueil
+  </button>
+
+  <div class="nav-title">
+    Administration AITM
+  </div>
+
+  <button
+    class="nav-button"
+    id="btnDeconnexion"
+  >
+    Déconnexion
+  </button>
+
+</nav>
+
+<main>
+
+  <div class="container">
+
+    <!-- =====================================================
+         CONNEXION
+         ===================================================== -->
+
+    <div
+      id="adminLogin"
+      class="card"
+    >
+
+      <h2>
+        Espace administrateur
+      </h2>
+
+      <p>
+        Connectez-vous pour accéder
+        aux inscriptions AITM.
+      </p>
+
+      <div
+        id="loginMessage"
+        class="message"
+      ></div>
+
+      <div class="field">
+
+        <label>
+          Identifiant
+        </label>
+
+        <input
+          type="text"
+          id="adminUser"
+          autocomplete="username"
+        >
+
+      </div>
+
+      <div class="field">
+
+        <label>
+          Mot de passe
+        </label>
+
+        <input
+          type="password"
+          id="adminPassword"
+          autocomplete="current-password"
+        >
+
+      </div>
+
+      <button
+        class="button button-primary"
+        id="btnLogin"
+      >
+        Connexion
+      </button>
+
+    </div>
+
+    <!-- =====================================================
+         DASHBOARD
+         ===================================================== -->
+
+    <div
+      id="adminDashboard"
+      style="display:none;"
+    >
+
+      <div class="stats">
+
+        <div class="stat-card">
+
+          <div
+            class="stat-number"
+            id="totalMembres"
+          >
+            0
+          </div>
+
+          <div class="stat-title">
+            Membres inscrits
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div
+            class="stat-number"
+            id="totalP1"
+          >
+            0
+          </div>
+
+          <div class="stat-title">
+            Parcours numérique
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div
+            class="stat-number"
+            id="totalP2"
+          >
+            0
+          </div>
+
+          <div class="stat-title">
+            Parcours IA
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <h2>
+          Dashboard AITM
+        </h2>
+
+        <div class="buttons">
+
+          <button
+            class="button button-primary"
+            id="btnActualiser"
+          >
+            Actualiser
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="table-container">
+
+        <table class="admin-table">
+
+          <thead>
+
+            <tr>
+
+              <th>
+                Date
+              </th>
+
+              <th>
+                Nom
+              </th>
+
+              <th>
+                Téléphone
+              </th>
+
+              <th>
+                Quartier
+              </th>
+
+              <th>
+                Niveau
+              </th>
+
+              <th>
+                Expérience
+              </th>
+
+              <th>
+                Équipement
+              </th>
+
+              <th>
+                Parcours
+              </th>
+
+              <th>
+                Filières P1
+              </th>
+
+              <th>
+                Parcours IA
+              </th>
+
+              <th>
+                Intention IA
+              </th>
+
+            </tr>
+
+          </thead>
+
+          <tbody
+            id="adminTableBody"
+          ></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<!-- =========================================================
+     JAVASCRIPT
+     ========================================================= -->
+
+<script>
+
+  /* ==========================================================
+     SUPABASE
+     ========================================================== */
+
+  const SUPABASE_URL =
+    "https://drddndoiedgoagqmtqdb.supabase.co";
+
+  const SUPABASE_PUBLISHABLE_KEY =
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRyZGRuZG9pZWRnb2FncW10cWRiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxMzM4MzgsImV4cCI6MjEwMjcwOTgzOH0.GXMtWW4ci2UNv4DnAAMAZSz7AFh08to355RwFHJGTcY";
+
+  const supabaseClient =
+    window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+  /* ==========================================================
+     ADMIN
+     ========================================================== */
+
+  const ADMIN_USER =
+    "Admin";
+
+  const ADMIN_PASSWORD =
+    "AITM2@026";
+
+  /* ==========================================================
+     MESSAGE
+     ========================================================== */
+
+  function showLoginMessage(
+    text,
+    type = "error"
+  ) {
+
+    const message =
+      document.getElementById(
+        "loginMessage"
+      );
+
+    message.textContent = text;
+
+    message.className =
+      "message " + type;
+  }
+
+  /* ==========================================================
+     ACCUEIL
+     ========================================================== */
+
+  document
+    .getElementById("btnAccueil")
+    .onclick = () => {
+
+      window.location.href =
+        "index.html";
+
+    };
+
+  /* ==========================================================
+     CONNEXION
+     ========================================================== */
+
+  document
+    .getElementById("btnLogin")
+    .onclick =
+    connexionAdmin;
+
+  async function connexionAdmin() {
+
+    const user =
+      document
+        .getElementById("adminUser")
+        .value
+        .trim();
+
+    const password =
+      document
+        .getElementById("adminPassword")
+        .value;
+
+    if (
+      user !== ADMIN_USER ||
+      password !== ADMIN_PASSWORD
+    ) {
+
+      showLoginMessage(
+        "Identifiant ou mot de passe incorrect."
+      );
+
+      return;
+    }
+
+    sessionStorage.setItem(
+      "aitm_admin",
+      "true"
+    );
+
+    document
+      .getElementById("adminLogin")
+      .style.display = "none";
+
+    document
+      .getElementById("adminDashboard")
+      .style.display = "block";
+
+    await chargerMembres();
+
+  }
+
+  /* ==========================================================
+     CHARGER MEMBRES
+     ========================================================== */
+
+  async function chargerMembres() {
+
+    const {
+      data,
+      error
+    } =
+      await supabaseClient
+        .from("membres")
+        .select("*")
+        .order(
+          "created_at",
+          {
+            ascending: false
+          }
+        );
+
+    if (error) {
+
+      console.error(
+        "Erreur chargement membres :",
+        error
+      );
+
+      alert(
+        "Impossible de charger les membres : " +
+        error.message
+      );
+
+      return;
+    }
+
+    /* ========================================================
+       TOTAL
+       ======================================================== */
+
+    document
+      .getElementById("totalMembres")
+      .textContent =
+      data.length;
+
+    /* ========================================================
+       PARCOURS
+       ======================================================== */
+
+    const totalP1 =
+      data.filter(
+        membre =>
+          Array.isArray(
+            membre.parcours
+          ) &&
+          membre.parcours.includes("P1")
+      ).length;
+
+    const totalP2 =
+      data.filter(
+        membre =>
+          Array.isArray(
+            membre.parcours
+          ) &&
+          membre.parcours.includes("P2")
+      ).length;
+
+    document
+      .getElementById("totalP1")
+      .textContent =
+      totalP1;
+
+    document
+      .getElementById("totalP2")
+      .textContent =
+      totalP2;
+
+    /* ========================================================
+       TABLE
+       ======================================================== */
+
+    const tbody =
+      document
+        .getElementById(
+          "adminTableBody"
+        );
+
+    tbody.innerHTML = "";
+
+    data.forEach(
+      membre => {
+
+        const tr =
+          document.createElement(
+            "tr"
+          );
+
+        const date =
+          membre.created_at
+            ? new Date(
+                membre.created_at
+              ).toLocaleDateString(
+                "fr-FR"
+              )
+            : "-";
+
+        const parcours =
+          Array.isArray(
+            membre.parcours
+          )
+            ? membre.parcours.join(", ")
+            : "-";
+
+        const parcoursIA =
+          membre.parcours_ia ||
+          "-";
+
+        const intentionIA =
+          membre.intention_ia ||
+          "-";
+
+        const equipement =
+          Array.isArray(
+            membre.equipement
+          )
+            ? membre.equipement.join(", ")
+            : "-";
+
+        const p1Choix =
+          Array.isArray(
+            membre.p1_choix
+          )
+            ? membre.p1_choix.join(", ")
+            : "-";
+
+        tr.innerHTML = `
+
+          <td>
+            ${escapeHTML(date)}
+          </td>
+
+          <td>
+            <strong>
+              ${escapeHTML(
+                membre.nom || ""
+              )}
+            </strong>
+
+            ${escapeHTML(
+              membre.prenom || ""
+            )}
+          </td>
+
+          <td>
+            ${escapeHTML(
+              membre.telephone || "-"
+            )}
+          </td>
+
+          <td>
+            ${escapeHTML(
+              membre.quartier || "-"
+            )}
+          </td>
+
+          <td>
+            ${escapeHTML(
+              membre.niveau || "-"
+            )}
+          </td>
+
+          <td>
+            ${escapeHTML(
+              membre.experience || "-"
+            )}
+          </td>
+
+          <td>
+            ${escapeHTML(
+              equipement
+            )}
+          </td>
+
+          <td>
+            ${escapeHTML(
+              parcours
+            )}
+          </td>
+
+          <td>
+            ${escapeHTML(
+              p1Choix
+            )}
+          </td>
+
+          <td>
+            ${escapeHTML(
+              parcoursIA
+            )}
+          </td>
+
+          <td>
+            ${escapeHTML(
+              intentionIA
+            )}
+          </td>
+
+        `;
+
+        tbody.appendChild(tr);
+
+      }
+    );
+
+  }
+
+  /* ==========================================================
+     ACTUALISER
+     ========================================================== */
+
+  document
+    .getElementById(
+      "btnActualiser"
+    )
+    .onclick = async () => {
+
+      await chargerMembres();
+
+    };
+
+  /* ==========================================================
+     DECONNEXION
+     ========================================================== */
+
+  document
+    .getElementById(
+      "btnDeconnexion"
+    )
+    .onclick = () => {
+
+      sessionStorage.removeItem(
+        "aitm_admin"
+      );
+
+      location.reload();
+
+    };
+
+  /* ==========================================================
+     PROTECTION HTML
+     ========================================================== */
+
+  function escapeHTML(value) {
+
+    return String(value)
+
+      .replace(
+        /&/g,
+        "&amp;"
+      )
+
+      .replace(
+        /</g,
+        "&lt;"
+      )
+
+      .replace(
+        />/g,
+        "&gt;"
+      )
+
+      .replace(
+        /"/g,
+        "&quot;"
+      )
+
+      .replace(
+        /'/g,
+        "&#039;"
+      );
+
+  }
+
+  /* ==========================================================
+     SESSION ADMIN
+     ========================================================== */
+
+  if (
+    sessionStorage.getItem(
+      "aitm_admin"
+    ) === "true"
+  ) {
+
+    document
+      .getElementById(
+        "adminLogin"
+      )
+      .style.display = "none";
+
+    document
+      .getElementById(
+        "adminDashboard"
+      )
+      .style.display = "block";
+
+    chargerMembres();
+
+  }
+
+</script>
+
+</body>
+</html>
